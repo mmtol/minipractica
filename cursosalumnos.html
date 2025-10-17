@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Práctica</title>
+</head>
+<body>
+    <h1>PRACTICA QUERY</h1>
+    <select id="cursos"></select>
+    <div id="contenedor"></div>
+    <ul id="alumnos"></ul>
+
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        let url="https://apiejemplos.azurewebsites.net/";
+
+        $(document).ready(function()
+        {
+            cargarCursos();
+            $("#cursos").change(function()
+            {
+                cargarAlumnos();
+            })
+            $($("#botonDetalles")).click(function()
+            {
+                mostrarAlumno();
+            })
+        })
+
+        function mostrarAlumno()
+        {
+            var endPoint="api/Alumnos";
+            var id = $("#botonDetalles").data("num");
+
+            $.ajax(
+                {
+                    url:url+endPoint,
+                    method:"GET",
+                    success:function(data)
+                    {
+                        $.each(data, function(index,alumno)
+                        {
+                            if (alumno.idAlumno == id)
+                            {
+                                var nombre = $("<h1>", {"text":alumno.nombre+alumno.apellidos});
+                                var id = $("<h2>", {"text":"Id Alumno: " + id});
+                                var img = $("<img>", {"src":alumno.imagen});
+                            }
+
+                            $("#contenedor").append(nombre);
+                            $("#contenedor").append(id);
+                            $("#contenedor").append(img);
+                        })
+                    }
+                })
+        }
+
+        function cargarAlumnos()
+        {
+            var endPoint="api/Alumnos";
+            var curso = $("#cursos").val();
+            $.ajax(
+                {
+                    url:url+endPoint,
+                    method:"GET",
+                    success:function(data)
+                    {
+                        var html = "";
+                        $.each(data, function(index,alumno)
+                        {
+                            if (alumno.idCurso == curso)
+                            {
+                                html += "<li>";
+                                    html += alumno.nombre;
+                                    html += alumno.apellidos;
+                                    html += " ";
+                                    html += "<button id='botonDetalles' data-num='"+alumno.idAlumno+"'>";
+                                        html += "Detalles";
+                                    html += "</button>"
+                                html += "</li>";
+                            }
+                        })
+                        $("#alumnos").html(html);
+                    }
+                })
+        }
+
+        function cargarCursos()
+        {
+            var endPoint="api/Alumnos/Cursos";
+            $.ajax(
+                {
+                    url:url+endPoint,
+                    method:"GET",
+                    success: function(data)
+                    {
+                        var html = "";
+                        $.each(data, function(index,num)
+                        {
+                            html += "<option>"+num+"</option>"
+                        })
+                        $("#cursos").html(html);
+                    }
+                })
+        }
+    </script>
+</body>
+</html>
