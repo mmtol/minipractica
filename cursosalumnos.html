@@ -24,6 +24,7 @@
             })
             $($("#botonDetalles")).click(function()
             {
+                console.log("hola");
                 mostrarAlumno();
             })
         })
@@ -45,7 +46,7 @@
                             {
                                 var nombre = $("<h1>", {"text":alumno.nombre+alumno.apellidos});
                                 var id = $("<h2>", {"text":"Id Alumno: " + id});
-                                var img = $("<img>", {"src":alumno.imagen});
+                                var img = $("<img>", {"src":alumno.imagen, "style":"width:100px; height:100px"});
                             }
 
                             $("#contenedor").append(nombre);
@@ -73,9 +74,10 @@
                             {
                                 html += "<li>";
                                     html += alumno.nombre;
+                                    html += " "
                                     html += alumno.apellidos;
                                     html += " ";
-                                    html += "<button id='botonDetalles' data-num='"+alumno.idAlumno+"'>";
+                                    html += "<button id='botonDetalles' data-num="+alumno.idAlumno+">";
                                         html += "Detalles";
                                     html += "</button>"
                                 html += "</li>";
